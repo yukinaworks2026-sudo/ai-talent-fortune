@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="生年月日と5つの質問から、あなたの中に眠る才能や魅力、これからの可能性を探ります。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>あなたの才能発見</title>
+<script>
+// 運営者設定
+const CONFIG = {
+  APP_NAME: 'あなたの才能発見',
+  TAGLINE: ['まだ気づいていない自分の魅力と可能性。', 'あなたらしい働き方のヒントをAIで探る。'],
+  OPERATOR_NAME: '',
+  LINE_OFFICIAL_URL: '',
+  INTEREST_FORTUNE_URL: '',
+  INTEREST_CREATION_URL: '',
+  INTEREST_AI_URL: '',
+  INTEREST_SIDEWORK_URL: '',
+  MAIN_COLOR: '#52796F',
+  ACCENT_COLOR: '#E6D5BB',
+  COPYRIGHT: '© DISCOVER YOUR POTENTIAL',
+  PRIVACY_POLICY_URL: ''
+};
+</script>
+<style>
+:root{--main:#52796F;--accent:#E6D5BB;--ink:#34433D;--muted:#52665B;--paper:#FFFFFF;--line:#dbe4dc;--sans:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1rem/1.8 var(--sans);background:#F3F6F1;min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #52796F;outline-offset:4px}
+h1:focus{outline:none}
+.hero h1{overflow-wrap:anywhere}
+a{color:inherit}
+.frame{width:min(100% - 48px,1152px);margin-inline:auto}
+.site-head{min-height:80px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.brand-row,.footer-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:12px;font:600 .83rem var(--sans);letter-spacing:.18em}
+.brand-mark{position:relative;display:block;width:34px;height:34px;background:#e1ebe4;border-radius:10px;color:var(--main)}
+.brand-mark::before,.brand-mark::after{content:"";position:absolute;width:11px;height:8px;border:1.5px solid currentColor;border-radius:80% 0 80% 0;top:10px;left:17px;transform:rotate(-18deg)}
+.brand-mark::after{top:15px;left:7px;transform:scaleX(-1) rotate(-18deg)}
+.head-label,.copyright{color:var(--muted);font-size:.75rem;letter-spacing:.12em}
+main{flex:1;width:100%}
+.hero{display:grid;grid-template-columns:1fr .96fr;gap:clamp(24px,5vw,78px);align-items:center;padding-block:clamp(40px,6vw,90px) 42px}
+.eyebrow{font:600 .76rem/1.5 var(--sans);letter-spacing:.2em;color:var(--main);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:29px;height:1px;background:var(--accent)}
+.hero h1{font:700 clamp(1.9rem,4.05vw,3.45rem)/1.3 var(--sans);letter-spacing:.015em;margin:19px 0 22px}
+.hero h1 span{display:block;color:#52796F}
+.tagline{font:600 clamp(1.02rem,1.55vw,1.25rem)/1.95 var(--sans)}
+.intro{max-width:29rem;color:var(--muted);margin-top:16px}
+.subcopy{font-size:.88rem;color:var(--muted);margin-top:14px}
+.facts{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:23px 0 22px;color:var(--muted);font-size:.86rem}
+.facts span{padding:3px 11px;border:1px solid var(--line);border-radius:99px;background:#ffffffa8}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;cursor:pointer;border-radius:10px;padding:10px 17px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:650;text-align:center}
+.primary{background:var(--main);color:white;border-color:transparent;min-height:55px}
+.primary:hover:not(:disabled){background:#42665d}
+button:hover:not(:disabled):not(.primary),a.button:hover{border-color:var(--main)}
+button:disabled{opacity:.56;cursor:default}
+.hero .primary{min-width:min(100%,300px);padding-inline:22px;box-shadow:0 7px 22px #52796F30}
+/* Botanical illustration, drawn with layered shapes and soft light. */
+.art{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1.04;border:1px solid #d9e3d7;border-radius:28px;background:radial-gradient(ellipse at 22% 12%,#fffdf3,transparent 65%),linear-gradient(135deg,#eef0e2,#A8C3B5);box-shadow:0 20px 45px #34433d17}
+.art::before{content:"";position:absolute;inset:13% 18% -9%;border:1px solid #fffdf1c9;border-radius:50% 50% 0 0;background:linear-gradient(135deg,#fffdf17d,#ffffff0a)}
+.art::after{content:"";position:absolute;inset:auto -8% -28% -8%;height:48%;border-radius:50%;background:linear-gradient(105deg,#ebdfcb,#E6D5BB 55%,#d3bea4);z-index:-1}
+.plant{position:absolute;inset:9% 13% 13%;filter:drop-shadow(5px 8px 9px #34433d22)}
+.stem{position:absolute;height:78%;width:27%;bottom:1%;left:49%;border-left:3px solid #52796F;border-radius:55% 0 0 35%;transform:rotate(10deg);transform-origin:bottom left}
+.leaf{position:absolute;width:33%;height:22%;border-radius:95% 0 95% 0;transform-origin:0 100%;background:linear-gradient(145deg,#b8cbb1,#658a73 72%,#52796F);box-shadow:inset -3px -5px 12px #34433d16}
+.leaf::after{content:"";position:absolute;width:83%;height:1px;left:4%;bottom:9%;background:#f3f6f17d;transform:rotate(-29deg);transform-origin:left}
+.leaf:nth-of-type(2){left:50%;bottom:71%;width:29%;transform:rotate(-25deg);background:linear-gradient(135deg,#d3dbbb,#83a58a)}
+.leaf:nth-of-type(3){left:52%;bottom:57%;transform:scaleX(-1) rotate(12deg);background:linear-gradient(135deg,#abc8ad,#52796F)}
+.leaf:nth-of-type(4){left:53%;bottom:42%;width:39%;transform:rotate(8deg)}
+.leaf:nth-of-type(5){left:49%;bottom:27%;width:37%;transform:scaleX(-1) rotate(7deg);background:linear-gradient(135deg,#c4d3b5,#72977e)}
+.leaf:nth-of-type(6){left:47%;bottom:16%;width:31%;height:19%;transform:rotate(18deg);background:linear-gradient(135deg,#c6d6bc,#719581)}
+.note{font-size:.8rem;color:var(--muted);max-width:50rem;margin:0 auto 32px;text-align:center}
+.site-footer{border-top:1px solid var(--line);padding:16px 0}
+.flow{width:min(100% - 32px,650px);margin:clamp(20px,5vw,62px) auto;padding:clamp(20px,5vw,44px);background:#FFFFFF;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 42px #34433d0d}
+.flow h1,.result h1{font:600 clamp(1.65rem,4.8vw,2.6rem)/1.45 var(--sans);margin:12px 0 20px;overflow-wrap:anywhere}
+.flow form,.fields{display:grid;gap:16px}
+.flow input,.flow select,.manual-copy{width:100%;min-height:48px;border:1px solid #baccc1;border-radius:8px;padding:8px 12px;background:#fff;color:var(--ink)}
+.flow select{appearance:none;padding-right:29px;background:#fff linear-gradient(45deg,transparent 50%,var(--main) 50%) right 13px center/5px 5px no-repeat}
+.fields{grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+label,.field-name{font-weight:650}
+.required{color:var(--muted);font-size:.75rem;margin-left:8px}
+.subtle{font-size:.85rem;color:var(--muted)}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0;margin-bottom:5px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.actions .primary{flex:1}
+.error{color:#954a39;font-size:.9rem}
+.progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--main);font-weight:650}
+.progress-track,.bar{height:7px;background:#e6ede6;border-radius:12px;overflow:hidden}
+.progress-track span,.bar span{display:block;height:100%;border-radius:inherit;background:var(--main)}
+.options{display:grid;gap:8px}
+.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:49px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500;line-height:1.5}
+.choice input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.choice:focus-within{outline:2px solid #52796F;outline-offset:2px}
+.choice.selected{background:#e8f0eb;border-color:var(--main)}
+.letter{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#edf3ed;color:var(--main);font:600 .82rem var(--sans)}
+.selected .letter{background:var(--main);color:#fff}
+.loading{text-align:center}
+.loading .art{width:min(190px,75%);margin:0 auto 22px}
+.loading .plant{animation:unfold 1.6s ease-out both;transform-origin:50% 100%}
+.loading ul{padding:0;list-style:none;color:var(--muted)}
+@keyframes unfold{from{transform:scale(.92);opacity:.65}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.loading .plant{animation:none}}
+.result{width:min(100% - 32px,850px);margin:clamp(24px,5vw,62px) auto}
+.result-heading{margin-bottom:20px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,30px);min-width:0;overflow-wrap:anywhere}
+.wide{grid-column:1/-1}
+.section-name{font:600 1.2rem/1.5 var(--sans);margin-bottom:12px}
+.section-name span{font:600 .78rem var(--sans);color:var(--main);margin-right:10px}
+.type-card{border:0;border-left:5px solid var(--type);background:linear-gradient(120deg,#e6efe8,#fff 85%)}
+.type-icon{position:relative;display:grid;place-items:center;float:right;margin:0 0 8px 12px;width:64px;height:64px;border:1px solid var(--type);border-radius:18px;background:#fff;color:var(--type);font:500 1.8rem var(--sans)}
+.type-card h3{font:700 clamp(1.45rem,5vw,2rem)/1.4 var(--sans);margin:6px 0}
+.type-details,.chips{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-top:15px}
+.chips{justify-content:flex-start;margin-top:0}
+.type-details span,.chips span{background:#edf3ed;border:1px solid var(--line);padding:4px 10px;border-radius:18px;font-size:.88rem}
+.jobs{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.jobs li{display:flex;gap:10px;align-items:start}
+.job-icon{display:block;flex:0 0 10px;height:10px;border:1.5px solid var(--main);border-radius:70% 0 70% 0;margin-top:9px}
+.job-desc{display:block;color:var(--muted);font-size:.9rem}
+.chart{display:grid;gap:9px;margin-bottom:12px}
+.chart-row{display:grid;grid-template-columns:minmax(6.3em,auto) 1fr 2.8em;align-items:center;gap:8px;font-size:.84rem}
+.bar span{background:var(--type)}
+.line-card{margin-top:16px}
+.line-card p+p{margin-top:7px}
+.line-card .primary,.line-card .interests{margin-top:14px}
+.line-card h3{margin-top:16px;font-size:1rem}
+.interests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.interests .button,.interests button{font-size:.88rem}
+.status{margin-top:10px;color:var(--main);min-height:1.8em}
+.result .note{text-align:left;margin:18px 0 0}
+.manual-copy{margin-top:10px;min-height:145px}
+@media(max-width:730px){
+ .site-head{min-height:62px}.frame{width:calc(100% - 32px)}.head-label{display:none}
+ .hero{grid-template-columns:1fr;text-align:center;gap:24px;padding-block:30px 26px}
+ .hero .eyebrow,.facts{justify-content:center}
+ .hero h1{font-size:clamp(1.85rem,6.3vw,2.8rem);margin:12px 0 13px}.tagline{line-height:1.7}.intro{margin:12px auto 0}
+ .facts{margin:13px 0}.hero .primary{width:min(100%,350px)}
+ .art{width:min(100%,420px);margin:auto}.hero .art{aspect-ratio:1.4}
+}
+@media(max-width:570px){.type-icon{width:43px;height:43px;font-size:1.25rem;border-radius:12px}.result-grid,.interests{grid-template-columns:1fr}.footer-row{justify-content:center}.actions>*{flex-grow:1}}
+@media print{
+ body{display:block;background:#fff;color:#222;font-size:10pt}
+ .site-head,.site-footer,.no-print,.status,.manual-copy{display:none!important}
+ .result{width:100%;margin:0}.result-grid{gap:8px}.card{padding:10px;break-inside:avoid;background:white}
+ .bar,.bar span,.type-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="frame brand-row"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>DISCOVER YOUR POTENTIAL</div><span class="head-label">生年月日と5つの質問</span></div></header>
+<main id="app"></main>
+<footer class="site-footer"><div class="frame footer-row" id="footer"></div></footer>
+<script>
+'use strict';
+const QUESTIONS = [
+  {
+    "title": "あなたの魅力",
+    "prompt": "人から褒められるとしたら、どんなことが多いですか？",
+    "options": [
+      [
+        "センスがいい・個性的",
+        "CREATOR"
+      ],
+      [
+        "優しい・話しやすい",
+        "HEALER"
+      ],
+      [
+        "説明が分かりやすい",
+        "NAVIGATOR"
+      ],
+      [
+        "発想が面白い",
+        "INNOVATOR"
+      ],
+      [
+        "人と仲良くなるのが上手",
+        "CONNECTOR"
+      ],
+      [
+        "しっかりしていて頼りになる",
+        "PRODUCER"
+      ]
+    ]
+  },
+  {
+    "title": "自然に発揮している才能",
+    "prompt": "時間を忘れて夢中になるとしたら、どんなことですか？",
+    "options": [
+      [
+        "新しいことを調べたり試したりする",
+        "INNOVATOR"
+      ],
+      [
+        "デザインや文章など何かを作る",
+        "CREATOR"
+      ],
+      [
+        "人と話したり交流したりする",
+        "CONNECTOR"
+      ],
+      [
+        "計画を立てたり情報を整理したりする",
+        "PRODUCER"
+      ],
+      [
+        "誰かの話を聞く・相談に乗る",
+        "HEALER"
+      ],
+      [
+        "学んだことを人に伝える",
+        "NAVIGATOR"
+      ]
+    ]
+  },
+  {
+    "title": "行動パターン",
+    "prompt": "新しいことを始めるとき、自然に取る行動は？",
+    "options": [
+      [
+        "まず情報を集めて計画を立てる",
+        "PRODUCER"
+      ],
+      [
+        "詳しく調べて理解を深める",
+        "NAVIGATOR"
+      ],
+      [
+        "とりあえず試してみる",
+        "INNOVATOR"
+      ],
+      [
+        "誰かを誘って一緒に始める",
+        "CONNECTOR"
+      ],
+      [
+        "自分らしい形や表現を考える",
+        "CREATOR"
+      ],
+      [
+        "誰かの役に立てるかを考える",
+        "HEALER"
+      ]
+    ]
+  },
+  {
+    "title": "心が満たされる瞬間",
+    "prompt": "どんなときに一番喜びを感じますか？",
+    "options": [
+      [
+        "誰かが元気になったとき",
+        "HEALER"
+      ],
+      [
+        "考えたことが実現したとき",
+        "PRODUCER"
+      ],
+      [
+        "自分の作品を喜んでもらえたとき",
+        "CREATOR"
+      ],
+      [
+        "人に新しい気づきを届けられたとき",
+        "NAVIGATOR"
+      ],
+      [
+        "人と人がつながったとき",
+        "CONNECTOR"
+      ],
+      [
+        "今までにない方法を発見したとき",
+        "INNOVATOR"
+      ]
+    ]
+  },
+  {
+    "title": "未来の可能性",
+    "prompt": "理想の働き方に一番近いものは？",
+    "options": [
+      [
+        "自分の感性を自由に表現したい",
+        "CREATOR"
+      ],
+      [
+        "好きな知識や経験を人に伝えたい",
+        "NAVIGATOR"
+      ],
+      [
+        "人とのつながりを大切にしたい",
+        "CONNECTOR"
+      ],
+      [
+        "新しい技術や可能性に挑戦したい",
+        "INNOVATOR"
+      ],
+      [
+        "自分のペースで計画的に仕事をしたい",
+        "PRODUCER"
+      ],
+      [
+        "誰かに寄り添い、役に立ちたい",
+        "HEALER"
+      ]
+    ]
+  }
+];
+const TYPES = {
+  "CREATOR": {
+    "number": "01",
+    "name": "クリエイター",
+    "icon": "✎",
+    "tagline": "感性で世界を彩る、創造の才能",
+    "essence": "自分らしい感性やアイデアを表現し、形にしていくことを楽しめるタイプ。",
+    "talent": "日常の小さな発見や感性を、誰かに喜ばれる作品やコンテンツに変える可能性。",
+    "charms": [
+      "独自の世界観",
+      "表現力",
+      "美的感覚"
+    ],
+    "block": "完成度を求めすぎることや、人の評価を気にして表現を控えること。",
+    "work": "自分の感性やアイデアを活かせる環境。表現方法を自分で工夫できる仕事。",
+    "jobs": [
+      [
+        "Canvaデザイン制作",
+        "SNS投稿や告知のビジュアルを作る。"
+      ],
+      [
+        "WEBデザイン",
+        "お店や個人活動のページをデザインする。"
+      ],
+      [
+        "AI画像やデジタルコンテンツ制作",
+        "自分の世界観を画像素材やデジタル作品にする。"
+      ]
+    ],
+    "step": "AIとCanvaを使って、自分の好きなテーマの作品を1つ作る。",
+    "message": "あなたが自然に楽しんでいる表現が、誰かの心を動かす価値になるかもしれません。",
+    "color": "#52796F",
+    "symbol": "鉛筆"
+  },
+  "HEALER": {
+    "number": "02",
+    "name": "ヒーラー",
+    "icon": "♡",
+    "tagline": "心に寄り添う、共感の才能",
+    "essence": "相手の気持ちを大切にし、安心できる関係を育むことに喜びを感じるタイプ。",
+    "talent": "相手の話を丁寧に聞き、その人が自分自身の可能性に気づくきっかけを届けること。",
+    "charms": [
+      "共感力",
+      "傾聴力",
+      "安心感"
+    ],
+    "block": "自分よりも周囲を優先しすぎること。",
+    "work": "人との信頼関係を大切にできる環境。誰かをサポートする活動。",
+    "jobs": [
+      [
+        "オリジナル占いコンテンツ",
+        "気持ちを振り返る小さな鑑定を作る。"
+      ],
+      [
+        "オンラインサポート",
+        "相談対応や進行のサポートをする。"
+      ],
+      [
+        "AIを活用した自己理解コンテンツ制作",
+        "振り返りに使える質問やワークを作る。"
+      ]
+    ],
+    "step": "誰かを前向きにするメッセージやミニ占いをAIと一緒に作る。",
+    "message": "あなたの何気ない優しさが、誰かの新しい一歩につながるかもしれません。",
+    "color": "#668772",
+    "symbol": "ハート"
+  },
+  "NAVIGATOR": {
+    "number": "03",
+    "name": "ナビゲーター",
+    "icon": "≡",
+    "tagline": "知識と経験で道を照らす、導きの才能",
+    "essence": "学んだことや経験を整理し、分かりやすく伝えることに価値を感じるタイプ。",
+    "talent": "自分にとって当たり前の知識を、誰かの成長や学びにつながる情報に変える可能性。",
+    "charms": [
+      "伝える力",
+      "理解力",
+      "探究心"
+    ],
+    "block": "もっと知識を増やさなければ人に教えられないと思うこと。",
+    "work": "経験や知識を活かせる環境。情報発信や学びを支える活動。",
+    "jobs": [
+      [
+        "オンライン講座",
+        "得意なテーマを短いレッスンで伝える。"
+      ],
+      [
+        "AIを活用した教材制作",
+        "図解や練習問題などの学習素材を作る。"
+      ],
+      [
+        "ブログや情報発信",
+        "経験から得た知識を記事で届ける。"
+      ]
+    ],
+    "step": "自分が得意なことを1つ選び、AIと一緒に初心者向けのミニ教材を作る。",
+    "message": "あなたがこれまで積み重ねた経験は、誰かにとって新しい道を照らす光になるかもしれません。",
+    "color": "#487469",
+    "symbol": "リスト"
+  },
+  "INNOVATOR": {
+    "number": "04",
+    "name": "イノベーター",
+    "icon": "↗",
+    "tagline": "新しい可能性を切り開く、発想の才能",
+    "essence": "新しい情報や技術に興味を持ち、今までにない方法を試すことを楽しめるタイプ。",
+    "talent": "異なるアイデアや技術を組み合わせ、新しいコンテンツや仕組みを考える可能性。",
+    "charms": [
+      "好奇心",
+      "発想力",
+      "柔軟性"
+    ],
+    "block": "興味が広がりすぎて、一つのアイデアを完成させる前に次へ進んでしまうこと。",
+    "work": "新しいことに挑戦できる環境。自分で工夫し、試行錯誤できる仕事。",
+    "jobs": [
+      [
+        "AIコンテンツ企画",
+        "AIを使った読み物や体験を企画する。"
+      ],
+      [
+        "プロンプト制作",
+        "目的に合うAIへの指示を設計する。"
+      ],
+      [
+        "AIを使ったミニアプリ制作",
+        "身近な困りごとを解決する小さなツールを作る。"
+      ]
+    ],
+    "step": "AIを活用したオリジナルサービスのアイデアを1つ形にする。",
+    "message": "あなたの「こんなことができたら面白い」という発想が、新しい価値の始まりになるかもしれません。",
+    "color": "#8A7353",
+    "symbol": "上向きの矢印"
+  },
+  "CONNECTOR": {
+    "number": "05",
+    "name": "コネクター",
+    "icon": "∞",
+    "tagline": "人と可能性を結ぶ、つながりの才能",
+    "essence": "人や情報との出会いを楽しみ、新しいつながりを育てることに喜びを感じるタイプ。",
+    "talent": "人と人、情報と人をつなぎ、新しい価値や機会を生み出す可能性。",
+    "charms": [
+      "コミュニケーション力",
+      "親しみやすさ",
+      "人とのつながりを育む力"
+    ],
+    "block": "周囲との調和を大切にするあまり、自分の意見を控えてしまうこと。",
+    "work": "人と関わりながら情報を共有できる環境。",
+    "jobs": [
+      [
+        "SNS運用",
+        "投稿を企画し、フォロワーとの交流を育てる。"
+      ],
+      [
+        "オンラインコミュニティ運営",
+        "共通の関心を持つ人が集まる場を運営する。"
+      ],
+      [
+        "AIを活用した情報発信サポート",
+        "投稿案や発信テーマを整理する。"
+      ]
+    ],
+    "step": "自分が役立つと感じた情報をAIで整理し、SNSで発信する。",
+    "message": "あなたが作る小さなつながりから、新しい可能性が広がるかもしれません。",
+    "color": "#88735F",
+    "symbol": "つながり"
+  },
+  "PRODUCER": {
+    "number": "06",
+    "name": "プロデューサー",
+    "icon": "✓",
+    "tagline": "アイデアを現実に変える、実現の才能",
+    "essence": "情報を整理し、計画を立て、物事を形にしていくことに喜びを感じるタイプ。",
+    "talent": "複雑な物事を分かりやすく整理し、効率的な仕組みやサービスに変える可能性。",
+    "charms": [
+      "計画力",
+      "整理力",
+      "実現力"
+    ],
+    "block": "準備を完璧にしてから動こうとすること。",
+    "work": "自分のペースで計画を立てられる環境。仕組みづくりや業務改善に関わる仕事。",
+    "jobs": [
+      [
+        "LINE公式アカウント構築",
+        "配信や問い合わせ対応の導線を整える。"
+      ],
+      [
+        "オンライン秘書",
+        "予定管理や資料整理をリモートで支援する。"
+      ],
+      [
+        "AIを活用した業務効率化",
+        "繰り返し作業をテンプレートにまとめる。"
+      ]
+    ],
+    "step": "普段行っている作業をAIで整理し、テンプレートや仕組みに変える。",
+    "message": "あなたの物事を形にする力が、誰かの時間や可能性を広げる価値になるかもしれません。",
+    "color": "#59725C",
+    "symbol": "チェック"
+  }
+};
+const LIFE_PATHS = {
+  "1": [
+    "自立・開拓・主体性",
+    "INNOVATOR"
+  ],
+  "2": [
+    "協調・共感・調和",
+    "HEALER"
+  ],
+  "3": [
+    "創造・表現・楽しさ",
+    "CREATOR"
+  ],
+  "4": [
+    "安定・努力・計画性",
+    "PRODUCER"
+  ],
+  "5": [
+    "自由・変化・好奇心",
+    "INNOVATOR"
+  ],
+  "6": [
+    "愛情・責任・奉仕",
+    "HEALER"
+  ],
+  "7": [
+    "探究・分析・専門性",
+    "NAVIGATOR"
+  ],
+  "8": [
+    "実行・達成・管理",
+    "PRODUCER"
+  ],
+  "9": [
+    "博愛・調和・広い視野",
+    "CONNECTOR"
+  ],
+  "11": [
+    "直感・感性・気づき",
+    "NAVIGATOR"
+  ],
+  "22": [
+    "構想・実現・仕組み",
+    "PRODUCER"
+  ],
+  "33": [
+    "愛情・包容・貢献",
+    "HEALER"
+  ]
+};
+
+const INTERESTS = [
+  ['もっとAI占いを楽しみたい', 'INTEREST_FORTUNE_URL'],
+  ['自分だけのAI占いを作ってみたい', 'INTEREST_CREATION_URL'],
+  ['AIの使い方を学びたい', 'INTEREST_AI_URL'],
+  ['副業や在宅ワークに活かしたい', 'INTEREST_SIDEWORK_URL']
+];
+const DISCLAIMER = '本コンテンツは数秘術とオリジナルの採点方式を用いた、自己理解を楽しむためのエンターテインメントです。';
+const app = document.querySelector('#app');
+const state = { nickname: '', birth: ['', '', ''], answers: Array(5).fill(null) };
+let readingTimer;
+
+document.title = CONFIG.APP_NAME;
+document.documentElement.style.setProperty('--main', CONFIG.MAIN_COLOR);
+document.documentElement.style.setProperty('--accent', CONFIG.ACCENT_COLOR);
+
+function node(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function httpsUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
+  } catch {
+    // 空欄や未完成の設定は無効として扱う。
+  }
+  return '';
+}
+
+function button(label, action, className = '') {
+  const element = node('button', className, label);
+  element.type = 'button';
+  element.addEventListener('click', action);
+  return element;
+}
+
+function linkButton(label, url, className = '') {
+  if (!url) {
+    const element = node('button', className, label);
+    element.type = 'button';
+    element.disabled = true;
+    return element;
+  }
+  const link = node('a', ('button ' + className).trim(), label);
+  link.href = url;
+  link.rel = 'noreferrer';
+  return link;
+}
+
+const footer = document.querySelector('#footer');
+footer.append(node('span', 'copyright', [CONFIG.COPYRIGHT, CONFIG.OPERATOR_NAME].filter(Boolean).join(' / ')));
+const privacyUrl = httpsUrl(CONFIG.PRIVACY_POLICY_URL);
+if (privacyUrl) {
+  const privacy = node('a', 'copyright', 'プライバシーポリシー');
+  privacy.href = privacyUrl;
+  footer.append(privacy);
+}
+
+function show(view, focus = true) {
+  app.replaceChildren(view);
+  window.scrollTo(0, 0);
+  if (focus) {
+    const heading = view.querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function growthArt() {
+  const art = node('div', 'art');
+  art.setAttribute('aria-hidden', 'true');
+  const plant = node('div', 'plant');
+  plant.append(node('span', 'stem'));
+  for (let i = 0; i < 5; i++) plant.append(node('span', 'leaf'));
+  art.append(plant);
+  return art;
+}
+
+function showHome(focus) {
+  const view = node('div', 'frame');
+  const hero = node('section', 'hero');
+  const copy = node('div');
+  const title = node('h1');
+  if (CONFIG.APP_NAME === 'あなたの才能発見') {
+    title.append(document.createTextNode('あなたの'), node('span', '', '才能発見'));
+  } else {
+    title.textContent = CONFIG.APP_NAME;
+  }
+  const tagline = node('p', 'tagline');
+  CONFIG.TAGLINE.forEach((line, index) => {
+    if (index) tagline.append(node('br'));
+    tagline.append(document.createTextNode(line));
+  });
+  const facts = node('p', 'facts');
+  ['無料鑑定', '約3分', '全5問'].forEach(label => facts.append(node('span', '', label)));
+  copy.append(node('p', 'eyebrow', '自己理解・才能発見'), title, tagline,
+    node('p', 'intro', '生年月日と5つの質問から、あなたの中に眠る才能や魅力、これからの可能性を探ります。'),
+    facts, button('私の才能を見つける', showProfile, 'primary'),
+    node('p', 'subcopy', '自分を知ることから、新しい可能性が始まる。'));
+  hero.append(copy, growthArt());
+  view.append(hero, node('p', 'note', '※' + DISCLAIMER + '科学的な才能・職業適性判定ではありません。'));
+  show(view, focus);
+}
+
+function daysInMonth(year, month) {
+  if (month === 2) return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28;
+  return [4, 6, 9, 11].includes(month) ? 30 : 31;
+}
+
+function dateParts(date) {
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()];
+}
+
+function validBirth(parts, limit = dateParts(new Date())) {
+  if (parts.some(part => !/^\d+$/.test(String(part)))) return false;
+  const [year, month, day] = parts.map(Number);
+  const dateKey = ([y, m, d]) => y * 10000 + m * 100 + d;
+  return year >= 1 && year <= 9999 && month >= 1 && month <= 12 && day >= 1 &&
+    day <= daysInMonth(year, month) && dateKey([year, month, day]) <= dateKey(limit);
+}
+
+function showProfile() {
+  const view = node('section', 'flow');
+  view.append(node('p', 'eyebrow', 'YOUR PROFILE'), node('h1', '', 'まずは、あなたについて教えてください。'));
+  const form = node('form');
+  const nameLabel = node('label', '', 'お名前（ニックネーム可）');
+  const name = node('input');
+  name.id = 'nickname';
+  name.autocomplete = 'off';
+  name.required = true;
+  name.maxLength = 30;
+  name.placeholder = '例：Yuki';
+  name.value = state.nickname;
+  nameLabel.htmlFor = name.id;
+  nameLabel.append(node('span', 'required', '必須'), name);
+
+  const birthGroup = node('fieldset');
+  const legend = node('legend', 'field-name', '生年月日');
+  legend.append(node('span', 'required', '必須'));
+  const fields = node('div', 'fields');
+  const year = node('input');
+  year.type = 'text';
+  year.inputMode = 'numeric';
+  year.maxLength = 4;
+  year.placeholder = '西暦年';
+  year.autocomplete = 'off';
+  year.value = state.birth[0];
+  year.required = true;
+  year.setAttribute('aria-label', '生まれた年（西暦）');
+  const month = node('select');
+  const day = node('select');
+  month.required = day.required = true;
+  month.setAttribute('aria-label', '生まれた月');
+  day.setAttribute('aria-label', '生まれた日');
+  const [currentYear, currentMonth, currentDay] = dateParts(new Date());
+
+  function setOptions(select, unit, count, value) {
+    select.replaceChildren(new Option(unit, ''));
+    for (let i = 1; i <= count; i++) select.add(new Option(i + unit, String(i)));
+    select.value = value;
+    if (select.selectedIndex < 0) select.value = '';
+  }
+
+  function updateDates(selectedMonth = month.value, selectedDay = day.value) {
+    const selectedYear = Number(year.value);
+    setOptions(month, '月', selectedYear === currentYear ? currentMonth : 12, selectedMonth);
+    const monthNumber = Number(month.value);
+    const maxDays = monthNumber ? daysInMonth(selectedYear || 2000, monthNumber) : 31;
+    const count = selectedYear === currentYear && monthNumber === currentMonth ? Math.min(maxDays, currentDay) : maxDays;
+    setOptions(day, '日', count, selectedDay);
+  }
+
+  updateDates(state.birth[1], state.birth[2]);
+  fields.append(year, month, day);
+  birthGroup.append(legend, fields);
+  const error = node('p', 'error');
+  error.id = 'profile-error';
+  error.setAttribute('role', 'alert');
+  error.hidden = true;
+  const actions = node('div', 'actions');
+  const next = node('button', 'primary', '占いを始める');
+  next.type = 'submit';
+  next.setAttribute('aria-describedby', error.id);
+  actions.append(button('戻る', () => showHome(true)), next);
+  form.append(nameLabel, birthGroup,
+    node('p', 'subtle', '入力情報は占い結果の計算に使用し、外部への送信や保存は行いません。'),
+    error, actions);
+  form.noValidate = true;
+
+  function remember() {
+    state.nickname = name.value;
+    state.birth = [year.value, month.value, day.value];
+    error.hidden = true;
+  }
+
+  function updateYear() {
+    const value = year.value.normalize('NFKC').replace(/[^0-9]/g, '');
+    if (year.value !== value) year.value = value;
+    updateDates();
+    remember();
+  }
+
+  year.addEventListener('input', event => {
+    if (!event.isComposing) updateYear();
+  });
+  year.addEventListener('compositionend', updateYear);
+  year.addEventListener('change', updateYear);
+  month.addEventListener('change', () => { updateDates(); remember(); });
+  day.addEventListener('change', remember);
+  name.addEventListener('input', remember);
+  function startReading(event) {
+    event.preventDefault();
+    updateYear();
+    const missing = [name, year, month, day].find(field => !field.value.trim());
+    if (missing) {
+      error.textContent = missing === name
+        ? 'お名前またはニックネームを入力してください。'
+        : '生年月日の年・月・日をすべて入力してください。';
+      error.hidden = false;
+      missing.focus();
+      return;
+    }
+    if (!validBirth(state.birth)) {
+      error.textContent = '今日以前の実在する生年月日を入力してください。';
+      error.hidden = false;
+      year.focus();
+      return;
+    }
+    showQuestion(0);
+  }
+  next.addEventListener('click', startReading);
+  form.addEventListener('submit', startReading);
+
+  remember();
+  view.append(form);
+  show(view);
+}
+
+function showQuestion(index) {
+  const question = QUESTIONS[index];
+  const view = node('section', 'flow');
+  const progress = node('div', 'progress-row');
+  progress.append(node('span', '', question.title), node('span', '', (index + 1) + '/' + QUESTIONS.length));
+  const track = node('div', 'progress-track');
+  track.setAttribute('role', 'progressbar');
+  track.setAttribute('aria-label', '質問の進行状況');
+  track.setAttribute('aria-valuenow', String(index + 1));
+  track.setAttribute('aria-valuemax', String(QUESTIONS.length));
+  track.append(node('span'));
+  track.firstChild.style.width = ((index + 1) / QUESTIONS.length * 100) + '%';
+  const title = node('h1', '', question.prompt);
+  title.id = 'question';
+  const options = node('fieldset', 'options');
+  options.setAttribute('aria-labelledby', title.id);
+  const isLast = index === QUESTIONS.length - 1;
+  const next = button(isLast ? '私の才能を占う' : '次の質問へ', () => {
+    if (state.answers[index] === null) return;
+    if (isLast) showLoading();
+    else showQuestion(index + 1);
+  }, 'primary');
+  next.disabled = state.answers[index] === null;
+
+  question.options.forEach(([label], optionIndex) => {
+    const choice = node('label', 'choice');
+    const radio = node('input');
+    radio.type = 'radio';
+    radio.name = 'answer';
+    radio.checked = state.answers[index] === optionIndex;
+    choice.classList.toggle('selected', radio.checked);
+    const letter = node('span', 'letter', 'ABCDEF'[optionIndex]);
+    letter.setAttribute('aria-hidden', 'true');
+    choice.append(radio, letter, node('span', '', label));
+    options.append(choice);
+    radio.addEventListener('change', () => {
+      state.answers[index] = optionIndex;
+      for (const option of options.children) option.classList.toggle('selected', option.firstChild.checked);
+      next.disabled = false;
+    });
+  });
+
+  const actions = node('div', 'actions');
+  actions.append(button('戻る', () => index ? showQuestion(index - 1) : showProfile()), next);
+  view.append(progress, track, title, options, actions);
+  show(view);
+}
+
+function digitSum(value) {
+  return Array.from(String(value), Number).reduce((total, digit) => total + digit, 0);
+}
+
+function lifePath(birth) {
+  let number = digitSum(birth.join(''));
+  while (number > 9 && ![11, 22, 33].includes(number)) number = digitSum(number);
+  return number;
+}
+
+function scoreReading(birth, answers) {
+  const number = lifePath(birth);
+  const [meaning, birthType] = LIFE_PATHS[number];
+  const choices = answers.map((answer, index) => QUESTIONS[index].options[answer]);
+  const codes = Object.keys(TYPES).sort((a, b) => Number(TYPES[a].number) - Number(TYPES[b].number));
+  const scores = Object.fromEntries(codes.map(code => [code, 0]));
+  choices.forEach(([, code]) => { scores[code] += 2; });
+  scores[birthType] += 1;
+
+  const preference = [...new Set([choices[4][1], choices[3][1], ...codes])];
+  const [first, second] = codes.sort((a, b) => scores[b] - scores[a] || preference.indexOf(a) - preference.indexOf(b));
+  return { main: TYPES[first], sub: scores[second] ? TYPES[second] : null, number, meaning, scores, choices };
+}
+
+function buildReading(nickname, reading) {
+  const { main, sub, number, meaning, choices } = reading;
+  return {
+    title: nickname + 'さんの才能レポート',
+    essence: main.essence + ' 数秘術では、ライフパスナンバー' + number + 'は「' + meaning +
+      '」を象徴します。最近、無理をせず力を発揮できた場面を振り返ると、このキーワードを日常の中で見つけられるかもしれません。',
+    talent: main.talent + ' 夢中になることとして選んだ「' + choices[1][0] +
+      '」には、自分から進んで取り組めることのヒントがありそうです。' +
+      (sub ? 'サブタイプの' + sub.name + 'が持つ「' + sub.charms[0] +
+      '」も意識すると、才能の活かし方が広がるかもしれません。' :
+      'まずは普段楽しんでいることを一つ選び、自分なりの形にしてみましょう。'),
+    reflection: main.block + ' もし心当たりがあるなら、負担を感じずに試せる小さな一歩を考えてみましょう。',
+    work: main.work + ' 理想の働き方に選んだ「' + choices[4][0] +
+      '」を手がかりに、今の生活に取り入れやすい活動から試してみるのも一つの方法です。',
+    message: nickname + 'さんへ。' + main.message + ' 気になることが見つかったら、まずは自分のペースで、小さく試す時間をつくってみてください。'
+  };
+}
+
+function showLoading() {
+  clearTimeout(readingTimer);
+  const view = node('section', 'flow loading');
+  const list = node('ul');
+  for (const label of ['生年月日からライフパスナンバーを計算する', '5つの回答から可能性を探る', 'あなたの才能タイプをまとめる']) {
+    list.append(node('li', '', label));
+  }
+  view.append(growthArt(), node('h1', '', 'あなたの才能レポートをまとめています。'), list);
+  show(view);
+  readingTimer = setTimeout(() => {
+    const reading = scoreReading(state.birth, state.answers);
+    showResult(reading, buildReading(state.nickname.trim(), reading));
+  }, 2000);
+}
+
+function reset(focus = true) {
+  clearTimeout(readingTimer);
+  state.nickname = '';
+  state.birth.fill('');
+  state.answers.fill(null);
+  showHome(focus);
+}
+
+function card(number, title, ...content) {
+  const section = node('section', 'card');
+  const heading = node('h2', 'section-name');
+  heading.append(node('span', '', number), document.createTextNode(title));
+  section.append(heading, ...content);
+  return section;
+}
+
+function resultText(view) {
+  return [view.querySelector('h1').textContent,
+    ...Array.from(view.querySelectorAll('.card:not(.line-card)'), section => section.innerText)]
+    .join('\n\n');
+}
+
+async function copyResult(text, status, manual) {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+    await navigator.clipboard.writeText(text);
+  } catch {
+    manual.value = text;
+    manual.hidden = false;
+    manual.focus();
+    manual.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* 手動コピー欄を残す。 */ }
+    if (!copied) {
+      status.textContent = '下のテキストを選択してコピーしてください。';
+      return;
+    }
+  }
+  if (document.activeElement === manual) status.focus();
+  manual.hidden = true;
+  status.textContent = '鑑定結果をコピーしました。';
+}
+
+function renderLine() {
+  const section = node('section', 'card line-card no-print');
+  const url = httpsUrl(CONFIG.LINE_OFFICIAL_URL);
+  const interests = node('div', 'interests');
+  for (const [label, key] of INTERESTS) interests.append(linkButton(label, httpsUrl(CONFIG[key]) || url));
+  section.append(node('h2', 'section-name', 'あなたも、AIで新しい可能性を広げてみませんか？'),
+    node('p', '', '今回体験していただいた占いは、AIを活用して制作したオリジナルコンテンツです。'),
+    node('p', '', 'AIの使い方を知ることで、あなた自身も自分だけの占いやデジタルコンテンツを作ることができます。'),
+    node('p', '', '占いを楽しむだけでなく、作る側になることもできるんです。'),
+    node('p', '', 'あなたらしい才能を、AIでもっと自由に活かしてみませんか？'),
+    linkButton('LINEでAI活用のヒントを受け取る', url, 'primary'),
+    node('h3', '', 'どんなことに興味がありますか？'), interests);
+  if (!url) section.append(node('p', 'subtle', 'LINE公式アカウントの案内は準備中です。'));
+  return section;
+}
+
+function showResult(reading, prose) {
+  const { main, sub, number, scores } = reading;
+  const view = node('div', 'result');
+  view.style.setProperty('--type', main.color);
+  const heading = node('header', 'result-heading');
+  heading.append(node('p', 'eyebrow', 'PERSONAL TALENT REPORT'), node('h1', '', prose.title));
+  const grid = node('div', 'result-grid');
+
+  const icon = node('div', 'type-icon', main.icon);
+  icon.setAttribute('role', 'img');
+  icon.setAttribute('aria-label', main.symbol);
+  const details = node('div', 'type-details');
+  details.append(node('span', '', 'サブタイプ：' + (sub ? sub.name : 'なし')),
+    node('span', '', 'ライフパスナンバー：' + number));
+  const typeCard = card('01', 'あなたの才能タイプ', icon, node('h3', '', main.name), node('p', '', main.tagline), details);
+  typeCard.classList.add('type-card', 'wide');
+
+  const chips = node('div', 'chips');
+  main.charms.forEach(charm => chips.append(node('span', '', charm)));
+  const jobs = node('ul', 'jobs');
+  main.jobs.forEach(([job, description]) => {
+    const item = node('li');
+    const jobIcon = node('span', 'job-icon');
+    jobIcon.setAttribute('aria-hidden', 'true');
+    const jobCopy = node('div');
+    jobCopy.append(node('strong', '', job), node('span', 'job-desc', description));
+    item.append(jobIcon, jobCopy);
+    jobs.append(item);
+  });
+  const chart = node('div', 'chart');
+  for (const [code, type] of Object.entries(TYPES)) {
+    const row = node('div', 'chart-row');
+    const bar = node('div', 'bar');
+    bar.setAttribute('aria-hidden', 'true');
+    bar.append(node('span'));
+    bar.firstChild.style.width = (scores[code] / 11 * 100) + '%';
+    row.append(node('span', '', type.name), bar, node('span', '', scores[code] + '点'));
+    chart.append(row);
+  }
+  const balance = card('10', 'あなたの才能バランス', chart,
+    node('p', 'subtle', 'スコアは今回の回答に基づく独自の採点結果であり、実際の能力測定値ではありません。'));
+  balance.classList.add('wide');
+
+  grid.append(typeCard, card('02', 'あなたの本質', node('p', '', prose.essence)),
+    card('03', 'あなたの眠っている才能', node('p', '', prose.talent)),
+    card('04', 'あなたならではの魅力', chips),
+    card('05', '才能を眠らせているかもしれないもの', node('p', '', prose.reflection)),
+    card('06', 'あなたらしい働き方', node('p', '', prose.work)),
+    card('07', '才能を活かす副業のヒント', jobs),
+    card('08', '今日からできる小さな一歩', node('p', '', main.step)),
+    card('09', 'あなたへのメッセージ', node('p', '', prose.message)), balance);
+
+  const status = node('p', 'status');
+  status.setAttribute('role', 'status');
+  status.tabIndex = -1;
+  const manual = node('textarea', 'manual-copy no-print');
+  manual.readOnly = true;
+  manual.hidden = true;
+  manual.setAttribute('aria-label', 'コピー用の鑑定結果');
+  const copy = () => copyResult(resultText(view), status, manual);
+  const actions = node('div', 'actions no-print');
+  actions.append(button('もう一度占う', () => reset()), button('鑑定結果をコピー', copy),
+    button('印刷・PDF保存', () => window.print()),
+    button('結果を共有', async () => {
+      const share = { title: CONFIG.APP_NAME, text: resultText(view) };
+      if (!navigator.share || (navigator.canShare && !navigator.canShare(share))) {
+        await copy();
+        return;
+      }
+      try {
+        await navigator.share(share);
+        status.textContent = '鑑定結果を共有しました。';
+      } catch (error) {
+        if (error.name === 'AbortError') status.textContent = '共有をキャンセルしました。';
+        else await copy();
+      }
+    }));
+  const disclaimer = node('div', 'note');
+  disclaimer.append(node('p', '', 'この鑑定は、AIを活用して制作したオリジナルコンテンツです。鑑定結果は数秘術と回答から計算しています。'),
+    node('p', '', DISCLAIMER),
+    node('p', '', '才能、職業適性、収入、将来を科学的に判定または保証するものではありません。'),
+    node('p', '', '副業や働き方に関する内容は、可能性を考えるための参考情報としてご利用ください。'));
+
+  view.append(heading, grid, actions, status, manual, renderLine(), disclaimer);
+  show(view);
+}
+
+// 履歴キャッシュから復元される場合も鑑定データを破棄する。
+window.addEventListener('pagehide', () => reset(false));
+showHome(false);
+</script>
+</body>
+</html>
