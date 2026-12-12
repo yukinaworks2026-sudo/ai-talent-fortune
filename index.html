@@ -749,7 +749,7 @@ function showProfile() {
   next.setAttribute('aria-describedby', error.id);
   actions.append(button('戻る', () => showHome(true)), next);
   form.append(nameLabel, birthGroup,
-    node('p', 'subtle', '入力情報は占い結果の計算に使用し、外部への送信や保存は行いません。'),
+    node('p', 'subtle', '入力情報は鑑定結果の計算に使用し、外部への送信や保存は行いません。'),
     error, actions);
   form.noValidate = true;
 
@@ -819,7 +819,7 @@ function showQuestion(index) {
   const options = node('fieldset', 'options');
   options.setAttribute('aria-labelledby', title.id);
   const isLast = index === QUESTIONS.length - 1;
-  const next = button(isLast ? '私の才能を占う' : '次の質問へ', () => {
+  const next = button(isLast ? '私の才能を鑑定' : '次の質問へ', () => {
     if (state.answers[index] === null) return;
     if (isLast) showLoading();
     else showQuestion(index + 1);
@@ -958,7 +958,7 @@ function renderLine() {
   section.append(node('h2', 'section-name', 'あなたも、AIで新しい可能性を広げてみませんか？'),
     node('p', '', '今回体験していただいた占いは、AIを活用して制作したオリジナルコンテンツです。'),
     node('p', '', 'AIの使い方を知ることで、あなた自身も自分だけの占いやデジタルコンテンツを作ることができます。'),
-    node('p', '', '占いを楽しむだけでなく、作る側になることもできるんです。'),
+    node('p', '', '占いや鑑定、診断を楽しむだけでなく、作る側になることもできるんです。'),
     node('p', '', 'あなたらしい才能を、AIでもっと自由に活かしてみませんか？'),
     linkButton('LINEでAI活用のヒントを受け取る', url, 'primary'),
     node('h3', '', 'どんなことに興味がありますか？'), interests);
