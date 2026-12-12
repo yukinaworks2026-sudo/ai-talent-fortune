@@ -744,7 +744,7 @@ function showProfile() {
   error.setAttribute('role', 'alert');
   error.hidden = true;
   const actions = node('div', 'actions');
-  const next = node('button', 'primary', '占いを始める');
+  const next = node('button', 'primary', '鑑定を始める');
   next.type = 'submit';
   next.setAttribute('aria-describedby', error.id);
   actions.append(button('戻る', () => showHome(true)), next);
